@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import MovieCard from "../components/movieCard";
 import { searchMovies, getPopularMovies } from "../services/api";
-import '../css/Home.css'
+import "../css/Home.css";
 
 function Home() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -11,34 +11,34 @@ function Home() {
 
   useEffect(() => {
     const loadPopularMovies = async () => {
-        try {
-            const popularMovies = await getPopularMovies();
-            setMovies(popularMovies);
-        } catch (error) {
-            console.error("Error fetching popular movies:", error);
-            setError("Failed to load popular movies.");
-        } finally {
-            setLoading(false);
-        }
-    }
+      try {
+        const popularMovies = await getPopularMovies();
+        setMovies(popularMovies);
+      } catch (error) {
+        console.error("Error fetching popular movies:", error);
+        setError("Failed to load popular movies.");
+      } finally {
+        setLoading(false);
+      }
+    };
     loadPopularMovies();
-  }, [])
+  }, []);
 
-  const handleSearch = async(e) => {
+  const handleSearch = async (e) => {
     e.preventDefault();
-    if(!searchQuery.trim()) return;
+    if (!searchQuery.trim()) return;
     if (loading) return;
     setLoading(true);
 
     try {
-        const searchResults = await searchMovies(searchQuery);
-        setMovies(searchResults);
-        setError(null);
+      const searchResults = await searchMovies(searchQuery);
+      setMovies(searchResults);
+      setError(null);
     } catch (error) {
-        console.log(error);
-        setError("Failed to fetch movies. Please try again.");
+      console.log(error);
+      setError("Failed to fetch movies. Please try again.");
     } finally {
-        setLoading(false);
+      setLoading(false);
     }
   };
 
@@ -60,11 +60,12 @@ function Home() {
 
       {loading ? (
         <div className="loading">Loading...</div>
-      ) : (<div className="movie-grid">
-        {movies.map((movie) => (
-          <MovieCard key={movie.id} movie={movie} />
-        ))}
-      </div>
+      ) : (
+        <div className="movie-grid">
+          {movies.map((movie) => (
+            <MovieCard key={movie.id} movie={movie} />
+          ))}
+        </div>
       )}
     </div>
   );
